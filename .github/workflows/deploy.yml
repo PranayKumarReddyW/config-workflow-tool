@@ -39,11 +39,13 @@ jobs:
             cd ~/config-workflow-tool
             git pull origin main
             mvn clean package -DskipTests
-            pkill -f "config-workflow-tool-0.0.1-SNAPSHOT.jar" || true
+            PID=$(ss -ltnp 'sport = :8080' 2>/dev/null | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -1)
+            [ -n "$PID" ] && kill "$PID" || true
+            sleep 2
             DB_URL="${{ secrets.CONFIG_DB_URL }}" \
             DB_USERNAME="${{ secrets.DB_USERNAME }}" \
             DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
             SERVER_PORT="8080" \
             nohup java -jar target/config-workflow-tool-0.0.1-SNAPSHOT.jar > config-app.log 2>&1 &
-            sleep 5
-            pgrep -af "config-workflow-tool-0.0.1-SNAPSHOT.jar" || (echo "App failed to start" && tail -n 50 config-app.log && exit 1)
+            sleep 10
+            pgrep -af "config-workflow-tool-0.0.1-SNAPSHOT.jar" || (echo "App failed to start" && tail -n 80 config-app.log && exit 1)
