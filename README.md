@@ -126,8 +126,8 @@ After starting the app, open:
 ## Postman
 Import `postman_collection.json` into Postman to test all endpoints quickly.
 
-## CI
-A GitHub Actions workflow (`.github/workflows/ci.yml`) runs `mvn clean test` on pushes and pull requests.
+## CI/CD
+GitHub Actions workflow (`.github/workflows/deploy.yml`) runs tests on pushes/PRs and deploys to EC2 on pushes to `main` (requires GitHub repo secrets).
 
 ## Future Improvements
 - Add authentication/role-based access (admin vs viewer)
