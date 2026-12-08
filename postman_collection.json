@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Configuration Workflow Automation Tool",
+    "_postman_id": "c8f4f5f0-0000-4b2a-9f00-configtool",
+    "description": "API collection for the Configuration Workflow Automation Tool",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Config",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"configKey\": \"payment.timeout\",\n  \"configValue\": \"30\",\n  \"environment\": \"PROD\",\n  \"description\": \"Payment timeout in seconds\",\n  \"updatedBy\": \"pranay\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/configs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "configs"]
+        }
+      }
+    },
+    {
+      "name": "Get All Configs",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/configs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "configs"]
+        }
+      }
+    },
+    {
+      "name": "Get All Configs by Environment",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/configs?environment=PROD",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "configs"],
+          "query": [
+            { "key": "environment", "value": "PROD" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Config by Key",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/configs/payment.timeout?environment=PROD",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "configs", "payment.timeout"],
+          "query": [
+            { "key": "environment", "value": "PROD" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Config",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"environment\": \"PROD\",\n  \"configValue\": \"60\",\n  \"description\": \"Payment timeout in seconds (updated)\",\n  \"updatedBy\": \"pranay\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/configs/payment.timeout",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "configs", "payment.timeout"]
+        }
+      }
+    },
+    {
+      "name": "Delete Config (Soft Delete)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/configs/payment.timeout?environment=PROD&updatedBy=pranay",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "configs", "payment.timeout"],
+          "query": [
+            { "key": "environment", "value": "PROD" },
+            { "key": "updatedBy", "value": "pranay" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Audit History",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/configs/payment.timeout/audit?environment=PROD",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "configs", "payment.timeout", "audit"],
+          "query": [
+            { "key": "environment", "value": "PROD" }
+          ]
+        }
+      }
+    }
+  ]
+}
