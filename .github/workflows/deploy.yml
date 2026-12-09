@@ -46,6 +46,8 @@ jobs:
             DB_USERNAME="${{ secrets.DB_USERNAME }}" \
             DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
             SERVER_PORT="8080" \
-            nohup java -jar target/config-workflow-tool-0.0.1-SNAPSHOT.jar > config-app.log 2>&1 &
+            nohup java -jar target/config-workflow-tool-0.0.1-SNAPSHOT.jar > config-app.log 2>&1 < /dev/null &
+            disown || true
             sleep 10
             pgrep -af "config-workflow-tool-0.0.1-SNAPSHOT.jar" || (echo "App failed to start" && tail -n 80 config-app.log && exit 1)
+            echo "Deploy complete"
